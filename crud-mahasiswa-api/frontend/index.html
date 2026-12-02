@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Mahasiswa | REST API</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header><div><p class="eyebrow">APLIKASI AKADEMIK</p><h1>Data Mahasiswa</h1><p class="subtitle">Kelola data mahasiswa melalui REST API dan database MySQL.</p></div><span class="status"><i></i> API Connected</span></header>
+    <section class="panel">
+      <div class="section-heading"><div><h2 id="formTitle">Tambah Mahasiswa</h2><p>Lengkapi informasi mahasiswa di bawah ini.</p></div></div>
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+        <div class="form-grid">
+          <label>NIM<input id="nim" placeholder="Contoh: 2024004" required maxlength="20"></label>
+          <label>Nama lengkap<input id="nama" placeholder="Nama mahasiswa" required maxlength="100"></label>
+          <label>Program studi<input id="jurusan" placeholder="Contoh: Informatika" required maxlength="100"></label>
+          <label>Email<input id="email" type="email" placeholder="nama@email.com" required maxlength="100"></label>
+        </div>
+        <div class="actions"><button class="primary" type="submit" id="submitBtn">Simpan Mahasiswa</button><button class="secondary hidden" type="button" id="cancelBtn">Batal</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="section-heading table-heading"><div><h2>Daftar Mahasiswa</h2><p id="totalText">Memuat data...</p></div><button class="secondary" id="refreshBtn">↻ Muat ulang</button></div>
+      <div id="alert" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>No.</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Email</th><th>Aksi</th></tr></thead><tbody id="studentTable"><tr><td colspan="6" class="empty">Memuat data...</td></tr></tbody></table></div>
+    </section>
+    <footer>CRUD Mahasiswa · Node.js · Express.js · MySQL</footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
